@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Voting</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-blue-900 to-green-900 text-white min-h-screen flex flex-col relative overflow-hidden">
+    <!-- Animated Background Particles (for "Bharat" feel) -->
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="particle absolute top-10 left-10 w-4 h-4 bg-orange-400 rounded-full animate-pulse"></div>
+        <div class="particle absolute top-20 right-20 w-6 h-6 bg-blue-400 rounded-full animate-bounce"></div>
+        <div class="particle absolute bottom-10 left-1/2 w-3 h-3 bg-green-400 rounded-full animate-ping"></div>
+    </div>
+
+    <!-- Intro Screen -->
+    <div id="intro" class="fixed inset-0 bg-gradient-to-br from-gray-900 to-orange-900 flex items-center justify-center z-50">
+        <div class="text-center">
+            <svg id="logo" class="w-32 h-32 mx-auto mb-4 drop-shadow-lg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" stroke="#FF9933" stroke-width="5" fill="rgba(255,153,51,0.1)"/>
+                <text x="50" y="55" text-anchor="middle" font-size="24" fill="#FF9933" font-family="Arial, sans-serif" font-weight="bold">B</text>
+                <path d="M30 70 L50 50 L70 70" stroke="#FF9933" stroke-width="4" fill="none"/>
+                <rect x="40" y="75" width="20" height="5" fill="#FF9933"/>
+            </svg>
+            <h1 id="app-name" class="text-4xl font-bold text-white opacity-0 drop-shadow-lg">Bharat Voting</h1>
+            <p class="text-orange-200 mt-2 opacity-0">A friendly demo for exploring parties & voting.</p>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="hidden flex-1 overflow-hidden relative z-10">
+        <!-- Onboarding Slider -->
+        <div id="onboarding" class="h-full overflow-hidden relative">
+            <div class="flex h-full transition-transform duration-700 ease-in-out" id="slides">
+                <!-- Slide 1: Welcome -->
+                <div class="flex-shrink-0 w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-b from-blue-800 to-green-800 rounded-lg shadow-2xl">
+                    <h2 class="text-3xl font-bold mb-4 text-orange-300">Welcome to Bharat Voting</h2>
+                    <p class="text-gray-200 mb-6">Explore parties and cast your demo vote.</p>
+                    <button id="start-btn" class="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 px-8 py-4 rounded-full shadow-lg transform hover:scale-105 transition">Start</button>
+                </div>
+                <!-- Slide 2: Name -->
+                <div class="flex-shrink-0 w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-b from-green-800 to-blue-800 rounded-lg shadow-2xl">
+                    <label for="name" class="block text-xl mb-4 text-white">Your full name</label>
+                    <input id="name" type="text" class="w-full p-4 bg-gray-800 rounded-lg border-2 border-orange-400 focus:border-orange-500" aria-label="Full name">
+                    <button id="next-name" class="mt-6 bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600 px-8 py-4 rounded-full shadow-lg transform hover:scale-105 transition">Next</button>
+                </div>
+                <!-- Slide 3: Age -->
+                <div class="flex-shrink-0 w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-b from-orange-800 to-red-800 rounded-lg shadow-2xl">
+                    <label for="age" class="block text-xl mb-4 text-white">Your age</label>
+                    <input id="age" type="number" min="18" class="w-full p-4 bg-gray-800 rounded-lg border-2 border-blue-400 focus:border-blue-500" aria-label="Age">
+                    <button id="next-age" class="mt-6 bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 px-8 py-4 rounded-full shadow-lg transform hover:scale-105 transition">Next</button>
+                </div>
+                <!-- Slide 4: City -->
+                <div class="flex-shrink-0 w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-b from-red-800 to-orange-800 rounded-lg shadow-2xl">
+                    <label for="city" class="block text-xl mb-4 text-white">Your city</label>
+                    <input id="city" type="text" class="w-full p-4 bg-gray-800 rounded-lg border-2 border-green-400 focus:border-green-500" aria-label="City">
+                    <button id="next-city" class="mt-6 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 px-8 py-4 rounded-full shadow-lg transform hover:scale-105 transition">Next</button>
+                </div>
+                <!-- Slide 5: Aadhaar -->
+                <div class="flex-shrink-0 w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-b from-blue-800 to-green-800 rounded-lg shadow-2xl">
+                    <label for="aadhaar" class="block text-xl mb-4 text-white">Aadhaar (optional) — used only for demo. Do not enter real Aadhaar here.</label>
+                    <input id="aadhaar" type="text" placeholder="0000 0000 0000" class="w-full p-4 bg-gray-800 rounded-lg border-2 border-orange-400 focus:border-orange-500" aria-label="Aadhaar number">
+                    <p class="text-sm text-gray-300 mt-2">Privacy: This is a demo. We do not store real data.</p>
+                    <label class="flex items-center mt-4 text-white">
+                        <input id="consent" type="checkbox" class="mr-2 w-5 h-5"> I agree I'm using mock/demo data.
+                    </label>
+                    <button id="next-aadhaar" class="mt-6 bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 px-8 py-4 rounded-full shadow-lg transform hover:scale-105 transition">Next</button>
+                </div>
+                <!-- Slide 6: Cookies -->
+                <div class="flex-shrink-0 w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-b from-green-800 to-blue-800 rounded-lg shadow-2xl">
+                    <p class="text-gray-200 mb-6">We use cookies for demo purposes.</p>
+                    <button id="accept-cookies" class="bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600 px-8 py-4 rounded-full shadow-lg transform hover:scale-105 transition">Accept all cookies and continue</button>
+                </div>
+            </div>
+            <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-3" id="progress">
+                <div class="w-3 h-3 bg-gray-500 rounded-full transition-all"></div>
+                <div class="w-3 h-3 bg-gray-500 rounded-full transition-all"></div>
+                <div class="w-3 h-3 bg-gray-500 rounded-full transition-all"></div>
+                <div class="w-3 h-3 bg-gray-500 rounded-full transition-all"></div>
+                <div class="w-3 h-3 bg-gray-500 rounded-full transition-all"></div>
+                <div class="w-3 h-3 bg-gray-500 rounded-full transition-all"></div>
+            </div>
+        </div>
+
+        <!-- Party Grid -->
+        <div id="party-grid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
+            <!-- Party cards will be populated by JS -->
+        </div>
+
+        <!-- Party Modal -->
+        <div id="party-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-40 backdrop-blur-sm">
+            <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-2xl max-w-lg w-full max-h-96 overflow-y-auto shadow-2xl border border-orange-400" role="dialog" aria-labelledby="modal-title">
+                <h2 id="modal-title" class="text-2xl font-bold mb-4 text-orange-300"></h2>
+                <div id="modal-content" class="text-gray-200"></div>
+                <div class="mt-4 text-center">
+                    <button id="vote-btn" class="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 px-6 py-3 rounded-full shadow-lg transform hover:scale-105 transition">Vote</button>
+                    <button id="close-modal" class="mt-4 ml-4 bg-gray-600 hover:bg-gray-700 px-6 py-3 rounded-full shadow-lg transform hover:scale-105 transition">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vote Confirmation -->
+        <div id="vote-confirm" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 backdrop-blur-sm">
+            <div class="bg-gradient-to-br from-green-800 to-blue-800 p-8 rounded-2xl text-center shadow-2xl border border-blue-400">
+                <p id="confirm-text" class="text-xl text-white"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

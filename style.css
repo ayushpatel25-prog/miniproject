@@ -1,0 +1,71 @@
+/* Custom overrides for Tailwind */
+body {
+    font-family: 'Inter', sans-serif;
+    background-attachment: fixed;
+}
+
+/* Enhanced slide transitions with bounce */
+.slide-enter {
+    transform: translateX(100%) scale(0.9);
+    opacity: 0;
+}
+.slide-enter-active {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.slide-exit {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+}
+.slide-exit-active {
+    transform: translateX(-100%) scale(0.9);
+    opacity: 0;
+    transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Sparkle animation for vote */
+.sparkle {
+    position: relative;
+    animation: sparkle 1.5s ease-out;
+}
+.sparkle::before {
+    content: '✨';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    font-size: 2rem;
+    animation: sparkle-burst 1.5s ease-out;
+}
+@keyframes sparkle {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+@keyframes sparkle-burst {
+    0% { opacity: 0; transform: scale(0) rotate(0deg); }
+    50% { opacity: 1; transform: scale(2) rotate(180deg); }
+    100% { opacity: 0; transform: scale(0) rotate(360deg); }
+}
+
+/* Card hover effects */
+.party-card {
+    transition: all 0.3s ease;
+    transform-style: preserve-3d;
+}
+.party-card:hover {
+    transform: rotateY(5deg) scale(1.05);
+    box-shadow: 0 10px 30px rgba(255, 153, 51, 0.3);
+}
+
+/* Accessibility: Focus styles */
+button:focus, input:focus {
+    outline: 3px solid #FF9933;
+    outline-offset: 2px;
+}
+
+/* Particles for background */
+.particle {
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "bjp",
+    "name": "BJP",
+    "icon": "assets/bjp.svg",
+    "history": "Founded in 1980... (mock history)",
+    "manifesto": ["Development", "National security"],
+    "votesByYear": [30, 34, 36, 40],
+    "regions": [{"name": "Uttar Pradesh", "pct": 38}, {"name": "Madhya Pradesh", "pct": 45}]
+  },
+  {
+    "id": "sp",
+    "name": "SP",
+    "icon": "assets/sp.svg",
+    "history": "Regional party, founded...",
+    "manifesto": ["Agriculture", "Social welfare"],
+    "votesByYear": [10, 12, 11, 14],
+    "regions": [{"name": "Uttar Pradesh", "pct": 18}]
+  },
+  {
+    "id": "congress",
+    "name": "Congress",
+    "icon": "assets/congress.svg",
+    "history": "Indian National Congress, founded in 1885...",
+    "manifesto": ["Secularism", "Welfare programs"],
+    "votesByYear": [25, 28, 30, 32],
+    "regions": [{"name": "Kerala", "pct": 40}, {"name": "Rajasthan", "pct": 35}]
+  },
+  {
+    "id": "rjd",
+    "name": "RJD",
+    "icon": "assets/rjd.svg",
+    "history": "Rashtriya Janata Dal, founded in 1997...",
+    "manifesto": ["Social justice", "Regional development"],
+    "votesByYear": [8, 9, 10, 12],
+    "regions": [{"name": "Bihar", "pct": 25}]
+  },
+  {
+    "id": "aap",
+    "name": "AAP",
+    "icon": "assets/aap.svg",
+    "history": "Aam Aadmi Party, founded in 2012...",
+    "manifesto": ["Anti-corruption", "Citizen welfare"],
+    "votesByYear": [5, 8, 12, 15],
+    "regions": [{"name": "Delhi", "pct": 50}]
+  }
+]
